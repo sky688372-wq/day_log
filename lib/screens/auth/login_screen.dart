@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   final bool returnAfterLogin;
+
   const LoginScreen({super.key, this.returnAfterLogin = false});
 
   @override
@@ -19,7 +20,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailCtrl = TextEditingController(); //이메일 컨트롤러
   final TextEditingController _passwordCtrl =
-  TextEditingController(); //비밀번호 컨트롤러
+      TextEditingController(); //비밀번호 컨트롤러
 
   //비밀번호 보임/안보임 상태 관리 변수
   bool _isPasswordShow = false;
@@ -78,9 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
       //시연을 위해 온보딩 화면으로 이동
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const Onboarding(),
-        ),
+        MaterialPageRoute(builder: (context) => const Onboarding()),
       );
     } else {
       SnackBarHelper.show(
@@ -108,10 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: SingleChildScrollView(
           //키보드 등장 시 픽셀 오버 방지
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 20,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -169,14 +165,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
                   cursorColor: AppColor.primary,
-                  style: const TextStyle(
-                    color: AppColor.textPrimary,
-                  ),
+                  style: const TextStyle(color: AppColor.textPrimary),
                   decoration: InputDecoration(
                     hintText: '이메일을 입력해주세요',
-                    hintStyle: const TextStyle(
-                      color: AppColor.textHint,
-                    ),
+                    hintStyle: const TextStyle(color: AppColor.textHint),
                     filled: true,
                     fillColor: AppColor.surfaceCard,
                     prefixIcon: const Icon(
@@ -185,15 +177,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -212,14 +200,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   keyboardType: TextInputType.visiblePassword,
                   obscureText: _isPasswordShow ? false : true,
                   cursorColor: AppColor.primary,
-                  style: const TextStyle(
-                    color: AppColor.textPrimary,
-                  ),
+                  style: const TextStyle(color: AppColor.textPrimary),
                   decoration: InputDecoration(
                     hintText: '비밀번호를 입력해주세요',
-                    hintStyle: const TextStyle(
-                      color: AppColor.textHint,
-                    ),
+                    hintStyle: const TextStyle(color: AppColor.textHint),
                     filled: true,
                     fillColor: AppColor.surfaceCard,
                     prefixIcon: const Icon(
@@ -228,15 +212,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -283,11 +263,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             onChanged: isLoading
                                 ? null
                                 : (value) {
-                              setState(() {
-                                //체크 상태 변경 후 화면 리빌드
-                                _isKeepLogin = value ?? false;
-                              });
-                            },
+                                    setState(() {
+                                      //체크 상태 변경 후 화면 리빌드
+                                      _isKeepLogin = value ?? false;
+                                    });
+                                  },
                           ),
                           const Text(
                             '로그인 유지',
@@ -311,7 +291,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) =>
-                              const ForgotPasswordScreen(),
+                                  const ForgotPasswordScreen(),
                             ),
                           );
                         },
@@ -416,12 +396,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(fontSize: 11),
                     ),
                   ),
-                  const Text(
-                    '·',
-                    style: TextStyle(
-                      color: AppColor.textHint,
-                    ),
-                  ),
+                  const Text('·', style: TextStyle(color: AppColor.textHint)),
                   TextButton(
                     style: TextButton.styleFrom(
                       foregroundColor: AppColor.textSecondary,
@@ -429,10 +404,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () {
                       // todo 시연 안내 페이지 만들면 이동 로직 추가하기
                     },
-                    child: const Text(
-                      '시연 안내',
-                      style: TextStyle(fontSize: 11),
-                    ),
+                    child: const Text('시연 안내', style: TextStyle(fontSize: 11)),
                   ),
                 ],
               ),

@@ -29,8 +29,11 @@ class UserInfoProvider extends ChangeNotifier {
 
   //외부에서 확인할 수 있도록 getter
   LoginResponseModel? get loginResponse => _loginResponse;
+
   String? get email => _email;
+
   bool get isLoading => _isLoading;
+
   String? get errorMessage => _errorMessage;
 
   //로그인 여부 확인

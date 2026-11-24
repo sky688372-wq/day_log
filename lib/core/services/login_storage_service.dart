@@ -19,22 +19,14 @@ class LoginStorageService {
       throw const FormatException('저장할 로그인 정보가 올바르지 않습니다.');
     }
 
-    final loginInfo = {
-      'email': email.trim(),
-      'password': password,
-    };
+    final loginInfo = {'email': email.trim(), 'password': password};
 
-    await storage.write(
-      key: _loginInfoKey,
-      value: jsonEncode(loginInfo),
-    );
+    await storage.write(key: _loginInfoKey, value: jsonEncode(loginInfo));
   }
 
   // 2. 로컬에 저장된 로그인 정보 읽기
   Future<Map<String, String>?> readLoginInfo() async {
-    final savedInfo = await storage.read(
-      key: _loginInfoKey,
-    );
+    final savedInfo = await storage.read(key: _loginInfoKey);
 
     //저장된 정보가 없다면 null 반환
     if (savedInfo == null) return null;
@@ -57,10 +49,7 @@ class LoginStorageService {
         throw const FormatException('저장된 로그인 정보가 올바르지 않습니다.');
       }
 
-      return {
-        'email': email,
-        'password': password,
-      };
+      return {'email': email, 'password': password};
     } on FormatException {
       //손상된 로그인 정보는 삭제
       await deleteLoginInfo();
@@ -70,8 +59,6 @@ class LoginStorageService {
 
   // 3. 로컬에 저장된 로그인 정보 삭제하기
   Future<void> deleteLoginInfo() async {
-    await storage.delete(
-      key: _loginInfoKey,
-    );
+    await storage.delete(key: _loginInfoKey);
   }
 }

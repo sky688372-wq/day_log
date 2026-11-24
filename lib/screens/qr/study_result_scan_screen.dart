@@ -131,30 +131,30 @@ class _StudyResultScanScreenState extends State<StudyResultScanScreen>
             Expanded(
               child: _resultId == null
                   ? MobileScanner(
-                controller: _controller,
-                onDetect: _detect,
-                overlayBuilder: (context, constraints) {
-                  return const IgnorePointer(
-                    child: SizedBox.expand(
-                      child: CustomPaint(painter: _QrGuidePainter()),
-                    ),
-                  );
-                },
-                errorBuilder: (context, error) => const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text(
-                      '카메라를 사용할 수 없어요. 휴대폰 설정에서 오늘로그의 카메라 권한을 허용한 뒤 화면을 다시 열어주세요.',
-                    ),
-                  ),
-                ),
-              )
+                      controller: _controller,
+                      onDetect: _detect,
+                      overlayBuilder: (context, constraints) {
+                        return const IgnorePointer(
+                          child: SizedBox.expand(
+                            child: CustomPaint(painter: _QrGuidePainter()),
+                          ),
+                        );
+                      },
+                      errorBuilder: (context, error) => const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(24),
+                          child: Text(
+                            '카메라를 사용할 수 없어요. 휴대폰 설정에서 오늘로그의 카메라 권한을 허용한 뒤 화면을 다시 열어주세요.',
+                          ),
+                        ),
+                      ),
+                    )
                   : Center(
-                child: Icon(
-                  _saved ? Icons.check_circle : Icons.qr_code,
-                  size: 96,
-                ),
-              ),
+                      child: Icon(
+                        _saved ? Icons.check_circle : Icons.qr_code,
+                        size: 96,
+                      ),
+                    ),
             ),
             Padding(
               padding: const EdgeInsets.all(24),

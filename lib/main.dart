@@ -19,19 +19,15 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         //로그인한 유저 정보 관리
-        ChangeNotifierProvider(
-          create: (context) => UserInfoProvider(),
-        ),
+        ChangeNotifierProvider(create: (context) => UserInfoProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Flutter Demo',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.deepPurple,
-          ),
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: const DevModeScreen()
+        home: const DevModeScreen(),
       ),
     );
   }

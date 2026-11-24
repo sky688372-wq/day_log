@@ -17,8 +17,12 @@ class ApiService {
   // 개발자 모드를 위한 부분
   // 서버 주소 기본값 (개발자 모드에서 변경 가능)
   static const String defaultServerAddress = String.fromEnvironment(
-    'API_SERVER_ADDRESS', defaultValue: 'http://192.168.137.1:8000');
-  static const String resultWebOrigin = String.fromEnvironment('RESULT_WEB_ORIGIN');
+    'API_SERVER_ADDRESS',
+    defaultValue: 'http://192.168.137.1:8000',
+  );
+  static const String resultWebOrigin = String.fromEnvironment(
+    'RESULT_WEB_ORIGIN',
+  );
   static const String _apiPath = '/api/v1';
 
   // 서버 주소 변경 (이후 모든 요청에 적용됨)
@@ -34,10 +38,7 @@ class ApiService {
     try {
       final response = await dio.post(
         '/auth/login',
-        data: {
-          'email': email,
-          'password': password,
-        },
+        data: {'email': email, 'password': password},
       );
 
       return LoginResponseModel.fromJson(response.data);
@@ -91,12 +92,8 @@ class ApiService {
     try {
       final response = await dio.get(
         '/me/statistics/daily',
-        queryParameters: {
-          'date': _dateText(date),
-        },
-        options: Options(
-          headers: {'Authorization': 'Bearer $token'},
-        ),
+        queryParameters: {'date': _dateText(date)},
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
 
       return DailyStatisticsModel.fromJson(response.data);
@@ -126,12 +123,8 @@ class ApiService {
 
       final response = await dio.get(
         '/me/statistics/monthly',
-        queryParameters: {
-          'month': monthText,
-        },
-        options: Options(
-          headers: {'Authorization': 'Bearer $token'},
-        ),
+        queryParameters: {'month': monthText},
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
 
       return MonthlyStatisticsModel.fromJson(response.data);
@@ -163,9 +156,7 @@ class ApiService {
           'start_date': _dateText(startDate),
           'end_date': _dateText(endDate),
         },
-        options: Options(
-          headers: {'Authorization': 'Bearer $token'},
-        ),
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
 
       return WeeklyStatisticsModel.fromJson(response.data);

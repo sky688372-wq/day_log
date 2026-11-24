@@ -43,14 +43,8 @@ class _SplashScreenState extends State<SplashScreen>
       curve: Curves.easeIn,
     );
 
-    _scaleAnimation = Tween<double>(
-      begin: 0.95,
-      end: 1.0,
-    ).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeOut,
-      ),
+    _scaleAnimation = Tween<double>(begin: 0.95, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
     );
 
     //애니메이션 시작
@@ -88,24 +82,20 @@ class _SplashScreenState extends State<SplashScreen>
       //로그인 성공 시 하단 탭을 관리하는 메인 화면으로 이동
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const MainScreen(),
-        ),
+        MaterialPageRoute(builder: (context) => const MainScreen()),
       );
     } else if (result == AutoLoginResult.loginRequired) {
       //저장 정보가 없거나 인증에 실패하면 로그인 화면으로 이동
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const LoginScreen(),
-        ),
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
       );
     } else {
       //연결 오류 등은 저장 정보를 유지하고 재시도 안내
       setState(() {
         _isChecking = false;
-        _errorMessage = userInfoProvider.errorMessage ??
-            '자동 로그인에 실패했어요. 다시 시도해주세요.';
+        _errorMessage =
+            userInfoProvider.errorMessage ?? '자동 로그인에 실패했어요. 다시 시도해주세요.';
       });
     }
   }

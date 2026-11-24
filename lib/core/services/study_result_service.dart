@@ -19,6 +19,7 @@ String parseStudyResultId(String raw, Uri trustedOrigin) {
 
 class StudyResultException implements Exception {
   final int? status;
+
   const StudyResultException(this.status);
 
   String get message => switch (status) {
@@ -33,6 +34,7 @@ class StudyResultException implements Exception {
 
 class StudyResultService {
   final Dio dio;
+
   StudyResultService(this.dio);
 
   Future<StudySessionModel> claim(String resultId, String token) async {

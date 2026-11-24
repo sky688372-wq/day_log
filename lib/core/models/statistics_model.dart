@@ -44,10 +44,8 @@ class MonthlyStatisticsModel {
       studyDayCount: (data['study_day_count'] as num).toInt(),
       days: (data['days'] as List<dynamic>)
           .map(
-            (item) => StatisticsDayModel.fromJson(
-          item as Map<String, dynamic>,
-        ),
-      )
+            (item) => StatisticsDayModel.fromJson(item as Map<String, dynamic>),
+          )
           .toList(),
     );
   }
@@ -76,10 +74,8 @@ class WeeklyStatisticsModel {
       totalStudySeconds: (data['total_study_seconds'] as num).toInt(),
       days: (data['days'] as List<dynamic>)
           .map(
-            (item) => StatisticsDayModel.fromJson(
-          item as Map<String, dynamic>,
-        ),
-      )
+            (item) => StatisticsDayModel.fromJson(item as Map<String, dynamic>),
+          )
           .toList(),
     );
   }

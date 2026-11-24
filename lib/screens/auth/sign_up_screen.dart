@@ -14,9 +14,9 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _emailCtrl = TextEditingController(); //이메일 컨트롤러
   final TextEditingController _passwordCtrl =
-  TextEditingController(); //비밀번호 컨트롤러
+      TextEditingController(); //비밀번호 컨트롤러
   final TextEditingController _passwordCheckCtrl =
-  TextEditingController(); //비밀번호 확인 컨트롤러
+      TextEditingController(); //비밀번호 확인 컨트롤러
   final TextEditingController _nameCtrl = TextEditingController(); //이름 컨트롤러
 
   //비밀번호 보임/안보임 상태 관리 변수
@@ -97,10 +97,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         //이전 페이지인 로그인 화면으로 이동
         Navigator.pop(context);
       } else {
-        SnackBarHelper.show(
-          context,
-          '회원가입에 실패했습니다. 입력 정보와 서버 연결을 확인해주세요.',
-        );
+        SnackBarHelper.show(context, '회원가입에 실패했습니다. 입력 정보와 서버 연결을 확인해주세요.');
       }
     } finally {
       // 9. 요청이 끝나면 로딩 상태 해제
@@ -135,10 +132,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         child: SingleChildScrollView(
           //버츄얼 키보드 등장 시에 픽셀 오버 안나도록ㅇㅇㅇ
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 20,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -194,14 +188,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
                   cursorColor: AppColor.primary,
-                  style: const TextStyle(
-                    color: AppColor.textPrimary,
-                  ),
+                  style: const TextStyle(color: AppColor.textPrimary),
                   decoration: InputDecoration(
                     hintText: '이메일을 입력해주세요',
-                    hintStyle: const TextStyle(
-                      color: AppColor.textHint,
-                    ),
+                    hintStyle: const TextStyle(color: AppColor.textHint),
                     filled: true,
                     fillColor: AppColor.surfaceCard,
                     prefixIcon: const Icon(
@@ -210,15 +200,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -239,14 +225,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   autocorrect: false,
                   enableSuggestions: false,
                   cursorColor: AppColor.primary,
-                  style: const TextStyle(
-                    color: AppColor.textPrimary,
-                  ),
+                  style: const TextStyle(color: AppColor.textPrimary),
                   decoration: InputDecoration(
                     hintText: '비밀번호를 입력해주세요',
-                    hintStyle: const TextStyle(
-                      color: AppColor.textHint,
-                    ),
+                    hintStyle: const TextStyle(color: AppColor.textHint),
                     filled: true,
                     fillColor: AppColor.surfaceCard,
                     prefixIcon: const Icon(
@@ -255,15 +237,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -298,14 +276,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   autocorrect: false,
                   enableSuggestions: false,
                   cursorColor: AppColor.primary,
-                  style: const TextStyle(
-                    color: AppColor.textPrimary,
-                  ),
+                  style: const TextStyle(color: AppColor.textPrimary),
                   decoration: InputDecoration(
                     hintText: '비밀번호를 다시 입력해주세요',
-                    hintStyle: const TextStyle(
-                      color: AppColor.textHint,
-                    ),
+                    hintStyle: const TextStyle(color: AppColor.textHint),
                     filled: true,
                     fillColor: AppColor.surfaceCard,
                     prefixIcon: const Icon(
@@ -314,15 +288,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -354,14 +324,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   controller: _nameCtrl,
                   keyboardType: TextInputType.name,
                   cursorColor: AppColor.primary,
-                  style: const TextStyle(
-                    color: AppColor.textPrimary,
-                  ),
+                  style: const TextStyle(color: AppColor.textPrimary),
                   decoration: InputDecoration(
                     hintText: '앱에서 사용할 이름을 입력해주세요',
-                    hintStyle: const TextStyle(
-                      color: AppColor.textHint,
-                    ),
+                    hintStyle: const TextStyle(color: AppColor.textHint),
                     filled: true,
                     fillColor: AppColor.surfaceCard,
                     prefixIcon: const Icon(
@@ -370,15 +336,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColor.outline,
-                      ),
+                      borderSide: const BorderSide(color: AppColor.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -405,25 +367,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   onPressed: _isLoading
                       ? null
                       : () {
-                    tryResister();
-                  },
+                          tryResister();
+                        },
                   child: _isLoading
                       ? const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColor.primary,
-                    ),
-                  )
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColor.primary,
+                          ),
+                        )
                       : const Text(
-                    '회원가입',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColor.onPrimary,
-                    ),
-                  ),
+                          '회원가입',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: AppColor.onPrimary,
+                          ),
+                        ),
                 ),
                 const SizedBox(height: 10),
 

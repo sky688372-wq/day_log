@@ -1,4 +1,5 @@
-class TimeFormatter { // 서버에서 데이터를 초로 받는다면 몇 시간 몇분 몇초로 돌려주기 위한 클래스
+class TimeFormatter {
+  // 서버에서 데이터를 초로 받는다면 몇 시간 몇분 몇초로 돌려주기 위한 클래스
   // 인스턴스 생성 방지
   TimeFormatter._();
 
@@ -8,9 +9,9 @@ class TimeFormatter { // 서버에서 데이터를 초로 받는다면 몇 시�
     final safe = totalSeconds < 0 ? 0 : totalSeconds;
 
     return (
-    hours: safe ~/ 3600,
-    minutes: (safe % 3600) ~/ 60,
-    seconds: safe % 60,
+      hours: safe ~/ 3600,
+      minutes: (safe % 3600) ~/ 60,
+      seconds: safe % 60,
     );
   }
 

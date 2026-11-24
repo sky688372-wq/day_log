@@ -23,11 +23,7 @@ class StudySessionModel {
   // 1. 서버 응답을 학습 기록 모델로 변환
   factory StudySessionModel.fromJson(Map<String, dynamic> json) {
     final logs = (json['detection_logs'] as List<dynamic>)
-        .map(
-          (item) => DetectionLogModel.fromJson(
-        item as Map<String, dynamic>,
-      ),
-    )
+        .map((item) => DetectionLogModel.fromJson(item as Map<String, dynamic>))
         .toList();
 
     // 발생 시각 순으로 정렬
@@ -51,10 +47,7 @@ class DetectionLogModel {
   final DateTime time;
   final String type;
 
-  DetectionLogModel({
-    required this.time,
-    required this.type,
-  });
+  DetectionLogModel({required this.time, required this.type});
 
   // 1. 서버 응답을 감지 로그 모델로 변환
   factory DetectionLogModel.fromJson(Map<String, dynamic> json) {

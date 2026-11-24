@@ -25,10 +25,8 @@ class DailyStatisticsModel {
       sessionCount: (data['session_count'] as num).toInt(),
       sessions: (data['sessions'] as List<dynamic>)
           .map(
-            (item) => StudySessionModel.fromJson(
-          item as Map<String, dynamic>,
-        ),
-      )
+            (item) => StudySessionModel.fromJson(item as Map<String, dynamic>),
+          )
           .toList(),
     );
   }
