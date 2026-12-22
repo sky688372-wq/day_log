@@ -3,6 +3,7 @@ import 'package:day_log/core/models/statistics_model.dart';
 import 'package:day_log/core/providers/user_info_provider.dart';
 import 'package:day_log/core/services/api_service.dart';
 import 'package:day_log/core/theme/app_color.dart';
+import 'package:day_log/core/widgets/top_fade.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -339,42 +340,46 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             ),
           ),
           Expanded(
-            child: TabBarView(
-              controller: _tabs,
-              children: [
-                MonthlyStatisticsTab(
-                  scrollController: _monthlyScroll,
-                  onRefresh: () => _reload(keepContent: true),
-                  onMonthChanged: _changeOverviewMonth,
-                  month: _overviewMonth,
-                  monthly: _overviewMonthly,
-                  isLoading: _isOverviewMonthlyLoading,
-                  onRetry: _loadOverviewMonthly,
-                ),
-                DailyStatisticsTab(
-                  scrollController: _dailyScroll,
-                  onRefresh: () => _reload(keepContent: true),
-                  onMonthChanged: _moveMonth,
-                  selectedDay: _selectedDay,
-                  focusedDay: _calendarFocusedDay,
-                  today: _kstToday(),
-                  firstDay: _calendarFirstDay,
-                  weekStart: _weekStart,
-                  monthRecords: _monthly,
-                  weekly: _weekly,
-                  daily: _daily,
-                  isMonthLoading: _isMonthlyLoading,
-                  isWeeklyLoading: _isWeeklyLoading,
-                  isDailyLoading: _isDailyLoading,
-                  onSelectDay: _selectDay,
-                  onCalendarCreated: (controller) =>
-                  _calendarController = controller,
-                  onPageChanged: _onCalendarPageChanged,
-                  onRetryMonth: _loadMonthly,
-                  onRetryWeek: _loadWeekly,
-                  onRetryDay: _loadDaily,
-                ),
-              ],
+            // 상단 탭 아래로 내용이 자연스럽게 사라지도록 그라데이션 적용
+            child: TopFade(
+              color: AppColor.background,
+              child: TabBarView(
+                controller: _tabs,
+                children: [
+                  MonthlyStatisticsTab(
+                    scrollController: _monthlyScroll,
+                    onRefresh: () => _reload(keepContent: true),
+                    onMonthChanged: _changeOverviewMonth,
+                    month: _overviewMonth,
+                    monthly: _overviewMonthly,
+                    isLoading: _isOverviewMonthlyLoading,
+                    onRetry: _loadOverviewMonthly,
+                  ),
+                  DailyStatisticsTab(
+                    scrollController: _dailyScroll,
+                    onRefresh: () => _reload(keepContent: true),
+                    onMonthChanged: _moveMonth,
+                    selectedDay: _selectedDay,
+                    focusedDay: _calendarFocusedDay,
+                    today: _kstToday(),
+                    firstDay: _calendarFirstDay,
+                    weekStart: _weekStart,
+                    monthRecords: _monthly,
+                    weekly: _weekly,
+                    daily: _daily,
+                    isMonthLoading: _isMonthlyLoading,
+                    isWeeklyLoading: _isWeeklyLoading,
+                    isDailyLoading: _isDailyLoading,
+                    onSelectDay: _selectDay,
+                    onCalendarCreated: (controller) =>
+                    _calendarController = controller,
+                    onPageChanged: _onCalendarPageChanged,
+                    onRetryMonth: _loadMonthly,
+                    onRetryWeek: _loadWeekly,
+                    onRetryDay: _loadDaily,
+                  ),
+                ],
+              ),
             ),
           ),
         ],
